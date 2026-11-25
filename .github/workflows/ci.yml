@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  luacheck:
+    name: Luacheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: nebularg/actions-luacheck@v1
+        with:
+          files: '.'
+          args: '--no-color -q'
+
+  smoke:
+    name: Smoke tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leafo/gh-actions-lua@v10
+        with:
+          luaVersion: '5.4'
+      - name: Load the addon (EasyFind there, missing or too old; Forever Leveling BiS there, missing or too old)
+        run: |
+          status=0
+          for mode in normal sources noapi oldapi noaddon oldhost; do
+            echo "== $mode"
+            lua tools/tests/smoke_test.lua . EasyFind_ForeverLevelingBiS.toc EasyFind_ForeverLevelingBiS "$mode" || status=1
+          done
+          exit $status
