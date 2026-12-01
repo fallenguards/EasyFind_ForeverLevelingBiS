@@ -145,7 +145,8 @@ local function Settings(page, kit)
                 if off == "noJudge" then SetJudging(on) end
                 if API.RefreshRowDecorations then API.RefreshRowDecorations() end
             end, tip)
-        box:SetPoint("TOPLEFT", below, "BOTTOMLEFT", 0, i == 1 and -8 or -4)
+        -- The first 8 left of the title: its label under the title's first letter.
+        box:SetPoint("TOPLEFT", below, "BOTTOMLEFT", i == 1 and -8 or 0, i == 1 and -8 or -4)
         below = box
     end
     kit.Checkbox(page, L["OPT_COMPARE"], Compare, SetCompare):SetPoint("TOPLEFT", below, "BOTTOMLEFT", 0, -4)
