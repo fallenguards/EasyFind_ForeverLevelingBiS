@@ -176,6 +176,7 @@ API.RegisterSearchProvider({
     key = Best.KEY,
     label = L["BEST_LABEL"],
     extension = KEY,
+    catalog = true,
     icon = ICON,
     words = { "bis", "best in slot" },
     aliases = { "bis" },
