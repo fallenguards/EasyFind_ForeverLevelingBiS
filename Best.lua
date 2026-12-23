@@ -338,6 +338,8 @@ local function Row(c, label)
         name = name or ("item:" .. c.id),
         flbisNameless = not name or nil,
         itemID = c.id,
+        -- The suffix it is rated as, for a price or a search of that one.
+        itemLink = H.link[c.id],
         icon = C_Item.GetItemIconByID(c.id),
         scopedName = true,
         flbisList = true,
