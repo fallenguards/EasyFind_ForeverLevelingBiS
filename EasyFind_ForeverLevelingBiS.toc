@@ -2,7 +2,7 @@
 ## Title: EasyFind [Forever Leveling BiS]
 ## Notes: Your best gear per slot and your wish lists in EasyFind's search bar, scored by Forever Leveling BiS, with its gain on every gear row and @upgrades ranked by it. Requires Forever Leveling BiS.
 ## Author: justawower
-## Version: 1.0.0
+## Version: 1.0.1
 ## X-Curse-Project-ID: 1869171
 ## IconTexture: Interface\AddOns\EasyFind\textures\SpyglassMinimap
 ## Group: EasyFind

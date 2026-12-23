@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.0.1] - 2026-12-23
+
+- @bis rows give EasyFind: Auctionator Extension the exact version they rate, so its price is for that version (of Shadow Wrath, of the Elder) and not the plain item (EasyFind: Auctionator Extension 1.4.0).
+
 ## [1.0.0] - 2026-12-12
 
 - @bis: each slot's best piece for your character now, from the sources you turned on in Forever Leveling BiS; a click ranks the slot by source.
