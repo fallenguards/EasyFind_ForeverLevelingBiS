@@ -117,6 +117,44 @@ local function Hint(row)
     return { click = L["HINT_SLOT"], alt = Best.SourcesWord(row), ctrl = L["HINT_TRYON"], shift = L["HINT_LINK"] }
 end
 
+-- ==== a list of gear saved as a shopping list ===============================
+
+-- The gear a list names that the character does not hold, once each.
+local function ToGet(rows)
+    local out, seen = {}, {}
+    for i = 1, #rows do
+        local id = rows[i].flbisList and not rows[i].flbisNameless and rows[i].itemID
+        if id and not seen[id] and (C_Item.GetItemCount(id, true) or 0) == 0 then
+            seen[id] = true
+            out[#out + 1] = rows[i]
+        end
+    end
+    return out
+end
+
+local function ListLabel(rows, scoped)
+    if not scoped then return nil end
+    local n = #ToGet(rows)
+    return n >= 2 and sformat(L["LIST_CHECKLIST_FMT"], n) or nil
+end
+
+local function ListTip(rows, scoped)
+    if not scoped then return nil end
+    return { text = L["LIST_CHECKLIST_TIP"], rows = ToGet(rows) }
+end
+
+local function SaveList(rows)
+    local entries = {}
+    for _, row in ipairs(ToGet(rows)) do
+        entries[#entries + 1] = { ref = "item:" .. row.itemID, line = { link = "item", item = row.itemID, target = 1 } }
+    end
+    if #entries == 0 then return end
+    local noteID = API.LinkedChecklist(KEY, "gear", L["NOTE_TITLE"], true)
+    if not noteID then return print("|cff66ccff" .. L["EXT_NAME"] .. ":|r " .. L["NEED_NOTES"]) end
+    API.SyncChecklist(noteID, entries)
+    API.OpenNote(noteID)
+end
+
 -- ==== registration ==========================================================
 
 local function OpenHost()
@@ -169,8 +207,19 @@ API.RegisterExtension({
         }
     end,
     settings = Settings,
+    resetSettings = function()
+        local db = DB()
+        db.noGain, db.noBest, db.noWish, db.noJudge, db.compare = nil, nil, nil, nil, nil
+        SetJudging(true)
+        if API.RefreshRowDecorations then API.RefreshRowDecorations() end
+    end,
     options = { { label = L["OPT_COMPARE"], get = Compare, set = SetCompare } },
 })
+
+if (API.MINOR or 0) >= 22 and API.RegisterListAction and API.LinkChecklists then
+    API.LinkChecklists(KEY, { category = { key = "ForeverLevelingBiS", label = L["EXT_NAME"] }, items = true })
+    API.RegisterListAction({ key = KEY, extension = KEY, label = ListLabel, onClick = SaveList, tooltip = ListTip })
+end
 
 API.RegisterSearchProvider({
     key = Best.KEY,

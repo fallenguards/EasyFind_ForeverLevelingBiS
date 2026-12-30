@@ -249,7 +249,7 @@ local GEAR = {
     { itemID = 215, name = "Item 215", kind = "crafted", note = "Crafted: Smith" },
 }
 if mode ~= "noapi" then
-    local API = { VERSION = 1, MINOR = mode == "oldapi" and 9 or (mode == "sources" and 15 or 13) }
+    local API = { VERSION = 1, MINOR = mode == "oldapi" and 9 or (mode == "sources" and 22 or 13) }
     function API.RegisterExtension(def) registered.extensions[def.id] = def end
     function API.RegisterSearchProvider(def) registered.providers[def.key] = def end
     function API.RegisterRowDecorator(def) registered.decorators[def.id] = def end
@@ -278,6 +278,11 @@ if mode ~= "noapi" then
     end
     if mode == "sources" then
         function API.ShowItemSources(id) Called("sources", id) return true end
+        function API.LinkChecklists(id, def) assert(registered.extensions[id]) registered.links = def end
+        function API.RegisterListAction(def) assert(registered.extensions[def.extension]) registered.listAction = def end
+        function API.LinkedChecklist(id, key, title) Called("checklist", id, key, title) return registered.noteID end
+        function API.SyncChecklist(note, entries) Called("sync", note, entries) end
+        function API.OpenNote(note) Called("note", note) end
         function API.ShowRows(key, title, rows, parent) Called("rows", key, title, rows, parent) return true end
     end
     _G.EasyFind = { API = API }
@@ -363,6 +368,26 @@ Check(D ~= nil and type(D.applies) == "function" and type(D.subtext) == "functio
 -- A decorator shares the scope of a provider keyed as its id: @bis listed every marked row (2026-11-25).
 Check(registered.providers[D.id] == nil, "no provider keyed as the decorator's id")
 Check(registered.judge == nil, "no judge before the world is entered")
+
+-- A list of gear saved as a shopping list: what is not held yet, once each.
+if mode == "sources" then
+    local act = registered.listAction
+    local gear = { { flbisList = "bis", itemID = 101, name = "Item 101" }, { flbisList = "bis", itemID = 102, name = "Item 102" },
+                   { flbisList = "bis", itemID = 104, name = "Item 104" }, { flbisList = "wish", itemID = 104, name = "Item 104" },
+                   { itemID = 105, name = "Item 105" } }
+    Check(registered.links.items == true and act.label(gear, true) == "Save as shopping list (2)", "the button counts the gear not held: "
+          .. tostring(act.label(gear, true)))
+    Check(act.label(gear, false) == nil and act.label({ gear[1], gear[2] }, true) == nil, "no button in plain search or for one piece")
+    Check(#act.tooltip(gear, true).rows == 2, "its tooltip names them")
+    act.onClick(gear)
+    Check(Last("sync") == nil and printed[#printed]:find("Notes Extension", 1, true) ~= nil, "no Notes: says what the list needs")
+    registered.noteID = 7
+    act.onClick(gear)
+    local sync = Last("sync")
+    Check(sync[2] == 7 and #sync[3] == 2 and sync[3][1].line.item == 101 and sync[3][2].line.item == 104 and Last("note")[2] == 7,
+          "the list saved and opened")
+    printed[#printed] = nil
+end
 
 -- An item still loading at the ranking holds nothing up: waiting for loads
 -- kept "Ranking" past 20 s (2026-12-02); it joins once it arrives.
