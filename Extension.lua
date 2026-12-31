@@ -135,7 +135,8 @@ end
 local function ListLabel(rows, scoped)
     if not scoped then return nil end
     local n = #ToGet(rows)
-    return n >= 2 and sformat(L["LIST_CHECKLIST_FMT"], n) or nil
+    if n < 2 then return nil end
+    return sformat(L["LIST_CHECKLIST_FMT"], n), n
 end
 
 local function ListTip(rows, scoped)
@@ -218,7 +219,7 @@ API.RegisterExtension({
 
 if (API.MINOR or 0) >= 22 and API.RegisterListAction and API.LinkChecklists then
     API.LinkChecklists(KEY, { category = { key = "ForeverLevelingBiS", label = L["EXT_NAME"] }, items = true })
-    API.RegisterListAction({ key = KEY, extension = KEY, label = ListLabel, onClick = SaveList, tooltip = ListTip })
+    API.RegisterListAction({ key = KEY, extension = KEY, kind = "checklist", label = ListLabel, onClick = SaveList, tooltip = ListTip })
 end
 
 API.RegisterSearchProvider({
