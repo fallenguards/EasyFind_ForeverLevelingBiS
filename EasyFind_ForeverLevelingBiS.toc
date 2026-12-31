@@ -2,7 +2,18 @@
 ## Title: EasyFind [Forever Leveling BiS]
 ## Notes: Your best gear per slot and your wish lists in EasyFind's search bar, scored by Forever Leveling BiS, with its gain on every gear row and @upgrades ranked by it. Requires Forever Leveling BiS.
 ## Author: justawower
-## Version: 1.0.1
+## Version: 1.1.0
+## X-EasyFind-News: 1.1.0 Click "Save as checklist" under a list opened with @bis or @wish to keep the gear you still need as a checklist that ticks itself
+## X-EasyFind-News-deDE: 1.1.0 Klicke auf "Als Checkliste speichern" unter einer mit @bis oder @wish geöffneten Liste, um die noch fehlende Ausrüstung als Checkliste zu behalten, die sich selbst abhakt
+## X-EasyFind-News-esES: 1.1.0 Haz clic en "Guardar como lista de tareas" debajo de una lista abierta con @bis o @wish para guardar el equipo que te falta en una lista que se marca sola
+## X-EasyFind-News-esMX: 1.1.0 Haz clic en "Guardar como lista de tareas" debajo de una lista abierta con @bis o @wish para guardar el equipo que te falta en una lista que se marca sola
+## X-EasyFind-News-frFR: 1.1.0 Cliquez sur "Enregistrer comme liste de tâches" sous une liste ouverte avec @bis ou @wish pour garder l'équipement qui vous manque dans une liste qui se coche toute seule
+## X-EasyFind-News-itIT: 1.1.0 Fai clic su "Salva come lista di controllo" sotto un elenco aperto con @bis o @wish per tenere l'equipaggiamento che ti manca in una lista che si spunta da sola
+## X-EasyFind-News-koKR: 1.1.0 @bis 또는 @wish로 연 목록 아래의 "체크리스트로 저장" 버튼을 클릭하면 아직 없는 장비가 저절로 체크되는 체크리스트로 저장됩니다
+## X-EasyFind-News-ptBR: 1.1.0 Clique em "Salvar como lista de verificação" abaixo de uma lista aberta com @bis ou @wish para guardar o equipamento que falta em uma lista que se marca sozinha
+## X-EasyFind-News-ruRU: 1.1.0 Нажмите "Сохранить как список дел" под списком, открытым через @bis или @wish, чтобы сохранить недостающую экипировку в список, который отмечается сам
+## X-EasyFind-News-zhCN: 1.1.0 在用 @bis 或 @wish 打开的列表下方点击"保存为清单"，即可把还缺的装备存成会自动勾选的清单
+## X-EasyFind-News-zhTW: 1.1.0 在用 @bis 或 @wish 開啟的清單下方點擊"儲存為核取清單"，即可把還缺的裝備存成會自動勾選的清單
 ## X-Curse-Project-ID: 1869171
 ## IconTexture: Interface\AddOns\EasyFind\textures\SpyglassMinimap
 ## Group: EasyFind

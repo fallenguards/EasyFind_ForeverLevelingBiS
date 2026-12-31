@@ -16,6 +16,7 @@ WoW Forever.
 - **Gain on gear rows**, as Forever Leveling BiS's tooltip writes it: "+6.1 (+8%)" or "-2.0 (-10%)".
 - **BiS and wish list marks** on gear rows.
 - **@upgrades** ranked by Forever Leveling BiS's gain.
+- **Save as checklist** on a list opened with @bis or @wish: the pieces you do not have yet as a checklist, each ticked once you have it (EasyFind 5.17.0 or later, with EasyFind: Notes Extension).
 - The tile's right-click menu: Wish lists, Upgrades, Forever Leveling BiS's window and its wish list tracker.
 
 Switches: EasyFind's Options, Extensions, Forever Leveling BiS.
